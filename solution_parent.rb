@@ -1,4 +1,8 @@
 class SolutionParent
+  def initialize(input_path)
+    @parsed_input = parse_input(input_path)
+  end
+
   def parse_input(input_path)
     parsed_input = []
 
@@ -16,23 +20,21 @@ class SolutionParent
   end
 
   def print1(sol)
-    puts "<Solution 1 not yet implemented>"
+    puts sol
   end
 
   def print2(sol)
-    puts "<Solution 2 not yet implemented>"
+    puts sol
   end
 
   def print_solutions(input_path)
-    parsed_input = parse_input(input_path)
-
-    sol1 = solution1(parsed_input)
+    sol1 = solution1()
     puts "Solution 1:"
     print1(sol1)
 
     puts "__________________________________________\n\n"
 
-    sol2 = solution2(parsed_input)
+    sol2 = solution2()
     puts "Solution 2:"
     print2(sol2)
   end

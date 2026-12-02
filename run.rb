@@ -7,29 +7,29 @@ INPUT_FILENAME = "input.txt"
 
 
 def solution_path(day)
-  return "#{SUBDIR_PATH}#{day}"
+  "#{SUBDIR_PATH}#{day}"
 end
 
 def solution_file_path(path)
-  return "#{path}/#{SOLUTION_FILENAME}"
+  "#{path}/#{SOLUTION_FILENAME}"
 end
 
 def input_file_path(path)
-  return "#{path}/#{INPUT_FILENAME}"
+  "#{path}/#{INPUT_FILENAME}"
 end
 
 def import_class_and_input(day)
   path = solution_path(day)
   require_relative(solution_file_path(path))
 
-  return input_file_path(path)
+  input_file_path(path)
 end
 
 
 def main()
   input_file_path = import_class_and_input(ARGV[0])
 
-  Solution.new.print_solutions(input_file_path)
+  Solution.new(input_file_path).print_solutions(input_file_path)
 end
 
 
