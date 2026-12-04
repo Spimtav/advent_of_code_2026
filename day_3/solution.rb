@@ -91,6 +91,8 @@ class Solution < SolutionParent
 
   # TODO: don't check rots that are obs OOB to save time
   def num_filled_rots(col, row)
+    return 0 if @grid[row][col].zero?()
+
     max_square_len = @max_row - row
     num_rots = 0
     (1..max_square_len).to_a.each do |sq_len|
